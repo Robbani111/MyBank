@@ -1,0 +1,155 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Maybank</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body{font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0;}
+        .login-container{width: 300px; padding: 20px; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);}
+        .login-container h2{text-align: center;}
+        .input-group{margin: 10px 0;}
+        .input-group label{display: block; margin-bottom: 5px;}
+        .input-group input{width: 100%; padding: 8px; box-sizing: border-box;}
+        .button{width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer;}
+        .button:hover{background-color: #45a049;}
+        .error{color: red; text-align: center;}
+
+        #transaction{display: none; text-align: center;}
+        .box{margin:10px; padding:10px; box-shadow:1px 1px 10px 5px gray; border-radius:5px; color:white;}
+        .balance{background: indigo;}
+        .deposit{background: lightsalmon;}
+        .withdro{background: orange;}
+        button{background-color: orange; border-radius: 5px; padding: 8px 15px; cursor:pointer;}
+    </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="login">
+    <h1 style="text-align:center;">My Bank</h1>
+    <div class="login-container">
+        <h2>Login</h2>
+        <div class="input-group">
+            <label for="loginID">Login ID</label>
+            <input type="text" id="loginID" placeholder="Enter your login ID" required>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+        <button class="button" onclick="login()">Login</button>
+        <p class="error" id="errorMessage"></p>
+    </div>
+</div>
+
+<!-- Transaction Page -->
+<div id="transaction">
+    <h1>Welcome to My Bank</h1>
+
+    <div class="box balance">
+        <h2>Balance</h2>
+        <h1>$<span id="balance">1100</span></h1>
+    </div>
+
+    <div class="box deposit">
+        <h2>Total Deposit</h2>
+        <h1>$<span id="Cdvalue">0</span></h1>
+    </div>
+
+    <div class="box withdro">
+        <h2>Total Withdraw</h2>
+        <h1>$<span id="Wdvalue">0</span></h1>
+    </div>
+
+    <div class="box">
+        <h2>Deposit</h2>
+        <input id="Dvalue" type="number" placeholder="Enter the amount"><br><br>
+        <button onclick="depositMoney()">Deposit</button>
+    </div>
+
+    <div class="box">
+        <h2>Withdraw</h2>
+        <input id="Wvalue" type="number" placeholder="Enter the amount"><br><br>
+        <button onclick="withdrawMoney()">Withdraw</button>
+    </div>
+</div>
+
+<!-- Hidden Audios -->
+<audio id="audio1" src="A1.mp3"></audio>
+<audio id="audio2" src="A1.mp3"></audio>
+
+<script>
+    // Default username & password
+    const defaultUser = "admin";
+    const defaultPass = "12345";
+
+    // Login Function
+    function login(){
+        const loginID = document.getElementById("loginID").value;
+        const password = document.getElementById("password").value;
+        const errorMsg = document.getElementById("errorMessage");
+
+        if(loginID === defaultUser && password === defaultPass){
+            document.getElementById("login").style.display = "none";
+            document.getElementById("transaction").style.display = "block";
+        }else{
+            errorMsg.textContent = "❌ Invalid username or password!";
+        }
+    }
+
+    // Play Audio
+    function playAudio(){
+        let audio1 = document.getElementById("audio1");
+        let audio2 = document.getElementById("audio2");
+
+        audio1.play();
+        audio1.onended = function(){
+            audio2.play();
+        };
+    }
+
+    // Deposit Money
+    function depositMoney(){
+        let amount = parseFloat(document.getElementById("Dvalue").value);
+        if(isNaN(amount) || amount <= 0){
+            alert("Enter valid amount!");
+            return;
+        }
+
+        let balance = document.getElementById("balance");
+        let deposit = document.getElementById("Cdvalue");
+
+        balance.innerText = parseFloat(balance.innerText) + amount;
+        deposit.innerText = parseFloat(deposit.innerText) + amount;
+
+        document.getElementById("Dvalue").value = "";
+        playAudio();
+    }
+
+    // Withdraw Money
+    function withdrawMoney(){
+        let amount = parseFloat(document.getElementById("Wvalue").value);
+        if(isNaN(amount) || amount <= 0){
+            alert("Enter valid amount!");
+            return;
+        }
+
+        let balance = document.getElementById("balance");
+        let withdraw = document.getElementById("Wdvalue");
+
+        if(amount > parseFloat(balance.innerText)){
+            alert("Not enough balance!");
+            return;
+        }
+
+        balance.innerText = parseFloat(balance.innerText) - amount;
+        withdraw.innerText = parseFloat(withdraw.innerText) + amount;
+
+        document.getElementById("Wvalue").value = "";
+        playAudio();
+    }
+</script>
+
+</body>
+</html>
